@@ -1,0 +1,33 @@
+// atto-cluster-simulation: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace cluster_simulation;
+
+// Positive: seeded runs replay identically. The same seed produces the
+// same schedule and the same outcome.
+pub fnc replay_identical(int seed_a, int seed_b) -> bool {
+  return seed_a == seed_b;
+}
+
+// Negative: an invariant violation is caught, not swallowed. A violated
+// invariant fails the run; it is never recorded as a pass.
+pub fnc violation_caught(int invariant_holds) -> bool {
+  return invariant_holds == 1;
+}
+
+// Positive: minimization keeps the shortest failing prefix. A shorter
+// prefix that still fails replaces a longer one.
+pub fnc shorter_prefix_fails(int shorter_len, int current_len, int still_fails) -> bool {
+  return shorter_len < current_len && still_fails == 1;
+}
+
+// Positive: a crash parks tokens without losing them. Parked plus in-use
+// always equals the total.
+pub fnc tokens_conserved(int parked, int in_use, int total) -> bool {
+  return parked + in_use == total;
+}
