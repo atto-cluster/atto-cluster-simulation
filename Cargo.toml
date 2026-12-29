@@ -3,3 +3,7 @@ name = "atto-cluster-simulation"
 version = "0.1.0"
 edition = "2021"
 publish = false
+
+[dependencies]
+atto-gossip = { git = "https://github.com/atto-cluster/atto-gossip.git", rev = "5b0006621f551701af5bca5b4ddab00fa1f978da" }
+atto-messaging = { git = "https://github.com/atto-cluster/atto-messaging.git", rev = "3c8a8278834c758d13c63eda64ed704334b26fad" }
